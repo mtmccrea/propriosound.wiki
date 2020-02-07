@@ -2,9 +2,12 @@ _Hardware ideas for tracking parts of the body, with respect to a body-centered 
 ## TOC
 * [Camera](#camera)
 * [Camera \+ depth](#camera--depth)
+* [Skeleton tracking](#skeleton-tracking)
 * [Accelerometers](#accelerometers)
 * [RFID](#rfid)
 * [Base station or other external hubs](#base-station-or-other-external-hubs)
+* [Sensor Fusion](#sensor-fusion)
+
 
 Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc.go)
 
@@ -17,6 +20,17 @@ Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc.go)
 https://www.intel.com/content/www/us/en/architecture-and-technology/realsense-overview.html
 - depth sensing camera
 - more info TBD
+
+## Skeleton tracking
+### Skeltrack
+https://github.com/joaquimrocha/Skeltrack
+- Skeltrack is a Free and Open Source Software library for tracking
+the human skeleton joints from depth images.
+- It is implemented with GLib and uses plain mathematics to detect
+the human skeleton and although it does not use any database, it
+was inspired by Andreas Baak's paper:
+  - A Data-Driven Approach for Real-Time Full Body Pose Reconstruction
+from a Depth Camera
 
 ^[top](#toc)^
 ## Accelerometers
@@ -32,3 +46,19 @@ https://www.sparkfun.com/products/13762
 
 ^[top](#toc)^
 ## Base station or other external hubs
+### POZXYZ
+https://www.pozyx.io/products-and-services/creator
+- Performs real-time 2D or 3D positioning using ultra-wideband TWR.
+- Performs wireless communication between devices.
+- Support up to 8 wireless anchors within range.
+- Support update rates up to 125Hz (single tag).
+- Collects additional data using the other sensors on the board (IMU and pressure sensor).
+- Tags and anchors are fully compatible with Arduino or Raspberry Pi.
+
+^[top](#toc)^
+## Sensor Fusion
+### WekiNator
+http://www.wekinator.org
+- machine learning for arbitrary sensor inputs 
+- possible multi-sensor aggregator for arm position
+  - imagine, for example an array of bend sensors on each arm, trained on poses
