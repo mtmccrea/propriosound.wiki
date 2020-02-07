@@ -12,7 +12,7 @@ _Hardware ideas for tracking parts of the body, with respect to a body-centered 
 Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc.go)
 
 ```
-->   gh-md-toc --depth=2 https://github.com/mtmccrea/propriosound/wiki/Parasensory-sensing
+->   gh-md-toc --depth=2 https://github.com/mtmccrea/propriosound/wiki/Propriosensing
 ```
 
 ## Camera 
