@@ -2,8 +2,6 @@ _Sensors for various phenomena to be explored with Propriosound._
 
 
 ## TOC
-Table of Contents
-=================
 
 * [Electromagnetic fields](#electromagnetic-fields)
 * [Invisible Light](#invisible-light)
