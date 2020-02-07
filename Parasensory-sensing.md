@@ -12,7 +12,10 @@ _Sensors for various phenomena to be explored with Propriosound._
 * [Biology](#biology)
 
 Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc.go)
-`->   gh-md-toc --depth=2 https://github.com/mtmccrea/propriosound/wiki/Parasensory-sensing`
+
+```
+->   gh-md-toc --depth=2 https://github.com/mtmccrea/propriosound/wiki/Parasensory-sensing
+```
 
 ## Electromagnetic fields
 ### Coild pickups
