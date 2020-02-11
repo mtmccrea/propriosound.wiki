@@ -16,7 +16,10 @@ Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc.go)
 ```
 
 ## Camera 
-
+### Optic tracking - relative position and orientation
+Could be used to track hands with $n$ playstation eye cameras that cost ~7€/camera
+Driver: [Link|https://codelaboratories.com/downloads/]
+[example video|https://www.youtube.com/watch?time_continue=386&v=M_VN4mMA6Cw&feature=emb_title]
 
 ^[top](#toc)^
 ## Camera + depth
