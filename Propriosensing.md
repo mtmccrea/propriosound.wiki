@@ -21,6 +21,9 @@ Could be used to track hands with `n` playstation eye cameras that cost ~7€/ca
 Driver: [Link](https://codelaboratories.com/downloads/)
 [example video](https://www.youtube.com/watch?time_continue=386&v=M_VN4mMA6Cw&feature=emb_title)
 
+### Marker-based positional tracking
+https://inmagicwetrust.wordpress.com/2015/11/05/marker-based-positional-tracking/
+
 ^[top](#toc)^
 ## Camera + depth
 ### Intel RealSense
@@ -46,6 +49,10 @@ from a Depth Camera
 https://www.sparkfun.com/products/13762
 - fairly good support in SparkFun ecosystem
 - i2c-capable
+
+### wearable position tracking sensor
+- https://www.youtube.com/watch?v=_eL21B09aVs
+- https://inmagicwetrust.wordpress.com/2015/11/04/diy-project-wearable-imu-tracking-sensor/
 
 ^[top](#toc)^
 ## RFID
