@@ -22,7 +22,8 @@ Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc.go)
 https://jezrileyfrench.co.uk/coil-pick-ups.php
 - sense electromagnetic fields close to electronic objects
 - Convenience: output is sound!
-
+- what does it sound like?
+  - http://javierzumer.com/blog/2018/4/28/exploring-sound-design-tools-pickup-coil-microphone
 
 ^[top](#toc)^
 ## Invisible Light
