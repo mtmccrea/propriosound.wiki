@@ -7,6 +7,7 @@ _Hardware ideas for tracking parts of the body, with respect to a body-centered 
 * [RFID](#rfid)
 * [Base station or other external hubs](#base-station-or-other-external-hubs)
 * [Sensor Fusion](#sensor-fusion)
+* [Software](#software)
 
 
 Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc.go)
@@ -76,3 +77,9 @@ http://www.wekinator.org
 - machine learning for arbitrary sensor inputs 
 - possible multi-sensor aggregator for arm position
   - imagine, for example an array of bend sensors on each arm, trained on poses
+
+^[top](#toc)^
+## Software
+### OpenMovement
+https://github.com/digitalinteraction/openmovement
+- Open Movement devices are miniature, embeddable, open source sensors developed at Newcastle University, UK.
