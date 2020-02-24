@@ -42,10 +42,23 @@ https://github.com/Razor-AHRS/razor-9dof-ahrs/wiki/tutorial
 - https://raspberrypi.dk/en/product/raspberry-pi-4-model-b/?src=raspberrypi
 - or Pi 3 B+ (): https://raspberrypi.dk/en/product/raspberry-pi-3-model-b-plus-2/
 
-#### Audio input
-- https://elinux.org/index.php?title=RPi_Expansion_Boards#Sound
+#### Audio I/O
+
+##### Boards
+- Audio Injector "Original Pi Sound Card" ($27 + 13-46 shipping): https://shop.audioinjector.net/detail/Sound_Cards/Original+Pi+Sound+Card
 - Cirrus Logic Pi 2/3 Audio board (€35): https://www.element14.com/community/community/raspberry-pi/raspberry-pi-accessories/cirrus_logic_audio_card?ICID=Pi-Accessories-wolfson-audio-space
-- Blokas PiSound: https://blokas.io/pisound/
+- Blokas PiSound (€99 + 16 case): [OUT OF STOCK til March] https://blokas.io/pisound/
+  - 192kHz 24-bit Stereo Input and Output driven by Burr-Brown chips, DIN-5 MIDI Input and Output ports, user-customizable button and bundled software tools,
+- Other: https://elinux.org/index.php?title=RPi_Expansion_Boards#Sound
+
+##### USB interface
+- https://thepihut.com/products/usb-audio-adapter
+
+##### USB / Soundcard setup
+- https://www.instructables.com/id/Use-USB-Sound-Card-in-Raspberry-Pi/
+- https://raspberrypi.stackexchange.com/questions/80072/how-can-i-use-an-external-usb-sound-card-and-set-it-as-default
+- ALSA: http://www.volkerschatz.com/noise/alsa.html
+- https://www.raspberrypi-spy.co.uk/2019/06/using-a-usb-audio-device-with-the-raspberry-pi/
 
 #### Accessories
 - 16GB Micro SD – SanDisk Class 10 – NOOBS (€16,00): https://raspberrypi.dk/en/product/16gb-micro-sd-sandisk-class-10-noobs-lite-2/
