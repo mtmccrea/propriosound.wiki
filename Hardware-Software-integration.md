@@ -32,6 +32,8 @@ Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc.go)
 ### Wearable IMU Tracking Sensor
 - https://inmagicwetrust.wordpress.com/2015/11/04/diy-project-wearable-imu-tracking-sensor/
 - https://www.youtube.com/watch?v=_eL21B09aVs
+### Calibration of Razor IMU
+https://github.com/Razor-AHRS/razor-9dof-ahrs/wiki/tutorial
 
 ^[top](#toc)^
 ## Central computing
