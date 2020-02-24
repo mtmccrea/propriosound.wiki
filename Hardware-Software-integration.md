@@ -18,6 +18,17 @@ Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc.go)
 
 ^[top](#toc)^
 ## Sensor fusion
+### 9-axis IMU from SparkFun
+- https://www.sparkfun.com/products/13762
+- https://github.com/Razor-AHRS/razor-9dof-ahrs
+### Quaternions support
+- IEM IMU https://git.iem.at/audioplugins/IEMPluginSuite/blob/master/SceneRotator/Source/PluginProcessor.cpp
+- ArduinoQuaternion: https://github.com/mtmccrea/ArduinoQuaternion/blob/master/ArduinoQuaternion.sc
+
+
+^[top](#toc)^
+## Absolute Positioning
+
 
 ^[top](#toc)^
 ## Central computing
