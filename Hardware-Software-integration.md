@@ -24,7 +24,8 @@ Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc.go)
 ### Quaternions support
 - IEM IMU https://git.iem.at/audioplugins/IEMPluginSuite/blob/master/SceneRotator/Source/PluginProcessor.cpp
 - ArduinoQuaternion: https://github.com/mtmccrea/ArduinoQuaternion/blob/master/ArduinoQuaternion.sc
-
+### Mr. HeadTracker (IEM)
+- https://git.iem.at/DIY/MrHeadTracker/tree/master
 
 ^[top](#toc)^
 ## Absolute Positioning
