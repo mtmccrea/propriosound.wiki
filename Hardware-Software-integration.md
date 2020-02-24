@@ -37,9 +37,20 @@ https://github.com/Razor-AHRS/razor-9dof-ahrs/wiki/tutorial
 
 ^[top](#toc)^
 ## Central computing
-### Raspberry pi
+### Raspberry pi 4, 4GB RAM (€68,46)
+- https://www.raspberrypi.org/products/raspberry-pi-4-model-b/?variant=raspberry-pi-4-model-b-4gb
+- https://raspberrypi.dk/en/product/raspberry-pi-4-model-b/?src=raspberrypi
+- or Pi 3 B+ (): https://raspberrypi.dk/en/product/raspberry-pi-3-model-b-plus-2/
 
 #### Audio input
+- https://elinux.org/index.php?title=RPi_Expansion_Boards#Sound
+
+#### Accessories
+- 16GB Micro SD – SanDisk Class 10 – NOOBS (€16,00): https://raspberrypi.dk/en/product/16gb-micro-sd-sandisk-class-10-noobs-lite-2/
+- Power Supply (€13,31): https://raspberrypi.dk/en/product/official-raspberry-pi-usb-c-power-supply-eu-5v-3a-white/?src=raspberrypi
+- Enclosure (€10,62): https://raspberrypi.dk/en/product/raspberry-pi-4-case-red-white/?src=raspberrypi
+- Video cable (€6,59): https://raspberrypi.dk/en/product/micro-hdmi-to-hdmi-cable/?src=raspberrypi
+- HiFiBerry DAC+ Standard – RCA (€33,49): https://raspberrypi.dk/en/product/hifiberry-dac-standard-rca/
 
 #### Arduino/sensor input
 
