@@ -50,9 +50,12 @@ https://github.com/Razor-AHRS/razor-9dof-ahrs/wiki/tutorial
 - Blokas PiSound (€99 + 16 case): [OUT OF STOCK til March] https://blokas.io/pisound/
   - 192kHz 24-bit Stereo Input and Output driven by Burr-Brown chips, DIN-5 MIDI Input and Output ports, user-customizable button and bundled software tools,
 - Other: https://elinux.org/index.php?title=RPi_Expansion_Boards#Sound
+- IQaudIO Pi-DAC PRO Full-HD Audio Card (€50) [out of stock]: https://thepihut.com/products/iqaudio-pi-dac-pro-full-hd-audio-card
 
 ##### USB interface
 - https://thepihut.com/products/usb-audio-adapter
+- https://www.amazon.com/s?k=usb+sound+adapter&language=en_US&imprToken=G1sT.OqYhMYuEaxG3u8ydw&linkCode=sl2&linkId=a26d12d2684aded78190dfb68146e252&slotNum=0&tag=rpispy09-20&ref=nb_sb_noss_2
+
 
 ##### USB / Soundcard setup
 - https://www.instructables.com/id/Use-USB-Sound-Card-in-Raspberry-Pi/
