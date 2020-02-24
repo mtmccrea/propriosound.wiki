@@ -45,6 +45,7 @@ https://github.com/Razor-AHRS/razor-9dof-ahrs/wiki/tutorial
 #### Audio input
 - https://elinux.org/index.php?title=RPi_Expansion_Boards#Sound
 - Cirrus Logic Pi 2/3 Audio board (€35): https://www.element14.com/community/community/raspberry-pi/raspberry-pi-accessories/cirrus_logic_audio_card?ICID=Pi-Accessories-wolfson-audio-space
+- Blokas PiSound: https://blokas.io/pisound/
 
 #### Accessories
 - 16GB Micro SD – SanDisk Class 10 – NOOBS (€16,00): https://raspberrypi.dk/en/product/16gb-micro-sd-sandisk-class-10-noobs-lite-2/
@@ -56,6 +57,7 @@ https://github.com/Razor-AHRS/razor-9dof-ahrs/wiki/tutorial
 #### SuperCollider integration
 Build SC on Pi 2, 3, or 4
 - https://github.com/supercollider/supercollider/blob/develop/README_RASPBERRY_PI.md
+- https://github.com/mzero/crunch-pisound/blob/master/build-headless.md
 
 #### Arduino/sensor input
 
