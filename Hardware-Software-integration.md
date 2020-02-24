@@ -30,7 +30,8 @@ Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc.go)
 ^[top](#toc)^
 ## Absolute Positioning
 ### Wearable IMU Tracking Sensor
-https://inmagicwetrust.wordpress.com/2015/11/04/diy-project-wearable-imu-tracking-sensor/
+- https://inmagicwetrust.wordpress.com/2015/11/04/diy-project-wearable-imu-tracking-sensor/
+- https://www.youtube.com/watch?v=_eL21B09aVs
 
 ^[top](#toc)^
 ## Central computing
