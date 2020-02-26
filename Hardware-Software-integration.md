@@ -5,9 +5,19 @@ _Hardware and software to realize the full system._
 ## TOC
 
 * [System routing](#system-routing)
+  * [Routing diagram](#routing-diagram)
 * [Sensor fusion](#sensor-fusion)
+  * [9\-axis IMU from SparkFun](#9-axis-imu-from-sparkfun)
+  * [Quaternions support](#quaternions-support)
+  * [Mr\. HeadTracker (IEM)](#mr-headtracker-iem)
+* [Absolute Positioning](#absolute-positioning)
+  * [Wearable IMU Tracking Sensor](#wearable-imu-tracking-sensor)
+  * [Calibration of Razor IMU](#calibration-of-razor-imu)
 * [Central computing](#central-computing)
+  * [Raspberry pi 4, 4GB RAM (€68,46)](#raspberry-pi-4-4gb-ram-6846)
+  * [Bela board](#bela-board)
 * [Audio software](#audio-software)
+  * [Supercollider \+ Ambisonic Toolkit](#supercollider--ambisonic-toolkit)
 
 Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc.go)
 
