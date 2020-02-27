@@ -61,6 +61,7 @@ https://github.com/Razor-AHRS/razor-9dof-ahrs/wiki/tutorial
 ##### Boards
 - https://www.hifiberry.com/blog/announcing-the-dac-dsp/
 - Audio Injector "Original Pi Sound Card" ($27 + 13-46 shipping): https://shop.audioinjector.net/detail/Sound_Cards/Original+Pi+Sound+Card
+ - http://www.audioinjector.net/rpi-hat
 - Cirrus Logic Pi 2/3 Audio board (€35): https://www.element14.com/community/community/raspberry-pi/raspberry-pi-accessories/cirrus_logic_audio_card?ICID=Pi-Accessories-wolfson-audio-space
 - Blokas PiSound (€99 + 16 case): [OUT OF STOCK til March] https://blokas.io/pisound/
   - 192kHz 24-bit Stereo Input and Output driven by Burr-Brown chips, DIN-5 MIDI Input and Output ports, user-
