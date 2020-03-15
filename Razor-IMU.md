@@ -24,7 +24,7 @@ Use `imu.setSensors()` to turn the MPU-9250 sensors on or off.
 imu.setSensors(INV_XYZ_GYRO | INV_XYZ_ACCEL | INV_XYZ_COMPASS); // Enable all sensors
 ```
 
-#### Set sensor ranges: gyro, accel, LPF (of gyro & accel)
+#### SENSOR RANGES/FILTERING: gyro, accel, LPF (of gyro & accel)
 Set the Full-Scale Range (FSR) of both the accelerometer and gyroscope using the `imu.setAccelFSR()` and `imu.setGyroFSR()` functions.
 - *Gyro* ranges: *+/- 250, 500, 1000, or 2000 dps*
 - *Accelerometer* options are *+/- 2, 4, 8, or 16 g*
@@ -45,7 +45,7 @@ imu.setAccelFSR(2);   // Set accel to +/-2g
 imu.setLPF(5); // Set LPF corner frequency to 5Hz
 ```
 
-#### Set sample rate: accel/gyro, compass (magnetometer)
+#### SAMPLE RATES: accel/gyro, compass (magnetometer)
 - Fs of the **accelerometer** and **gyroscope** can reach **1000 Hz**. 
 - Fs of **magnetometer** is **1-100 Hz**.
 ```c++
@@ -55,4 +55,79 @@ imu.setSampleRate(10); // Set sample rate to 10Hz
 
 // Likewise, set the compass (magnetometer) sample rate using setCompassSampleRate()._****_
 imu.setCompassSampleRate(10); // Set mag rate to 10Hz
+```
+### Reading data
+#### Updating sensors
+Once your IMU is configured to fit your needs...
+- read from the sensor by calling `imu.update()`
+- then checking the `ax`, `ay`, `az`, `ax`, `ay`, `az`, `ax`, `ay`, and `mz` class variables 
+  - e.g. `imu.ax`, `imu.gy`, `imu.mz`, etc.
+
+You can specify which sensors to update by OR'ing `UPDATE_ACCEL`, `UPDATE_GYRO`, `UPDATE_COMPASS`, and/or `UPDATE_TEMPERATURE`.
+**The `update()` function defaults to accel, gyro, compass, so you don't have to specify these values.**
+```c++
+imu.update(UPDATE_ACCEL | UPDATE_GYRO | UPDATE_COMPASS);
+```
+
+#### Convert sensor units
+Convert the variables, e.g. `imu.ax`, `imu.gy`, `imu.mz`, etc., from raw, **signed 16-bit values** to their **sensor's respective units** by passing them to the `calcGyro`, `calcAccel`, and `calcMag` functions:
+```c++
+float accelX = imu.calcAccel(imu.ax); // accelX is x-axis acceleration in g's
+float accelY = imu.calcAccel(imu.ay); // accelY is y-axis acceleration in g's
+float accelZ = imu.calcAccel(imu.az); // accelZ is z-axis acceleration in g's
+
+float gyroX = imu.calcGyro(imu.gx);   // gyroX is x-axis rotation in dps
+float gyroY = imu.calcGyro(imu.gy);   // gyroY is y-axis rotation in dps
+float gyroZ = imu.calcGyro(imu.gz);   // gyroZ is z-axis rotation in dps
+
+float magX = imu.calcMag(imu.mx);     // magX is x-axis magnetic field in uT
+float magY = imu.calcMag(imu.my);     // magY is y-axis magnetic field in uT
+float magZ = imu.calcMag(imu.mz);     // magZ is z-axis magnetic field in uT
+```
+
+#### Interrupt or Data-Ready
+Get data as soon as it's available, see ["Using the Interrupt or Data-Ready"](https://learn.sparkfun.com/tutorials/9dof-razor-imu-m0-hookup-guide#using-the-mpu-9250-dmp-arduino-library)
+
+### Using the DMP
+The MPU-9250's digital motion processor (DMP) allows you to offload tasks like quaternion calculation, step-counting, and orientation-determining off to the IMU.
+
+#### Initialize the DMP
+1. First, initialize the DMP by calling the `dmpBegin()` function. 
+  - This should be called after `imu.begin()`.
+2. `dmpBegin()`'s first parameter specifies which features of the DMP you want to enable. 
+  - It can be an OR'd combination of any of the flags below.
+    - *Note* only use one of the pair of quaternion-calculating features, as well as the calibrated and raw gyroscope data gathering features.
+3. A second, optional parameter for `dmpBegin()` is the update rate.
+  - **update rate** can be anywhere between 4 and 200 Hz.
+
+Quaternions
+- `DMP_FEATURE_6X_LP_QUAT` -- 6-axis (accelerometer and gyroscope) quaternion calculation.
+- `DMP_FEATURE_LP_QUAT`    -- Low-power (accelerometer only) quaternion calculation.
+
+Gyro calibration
+- `DMP_FEATURE_GYRO_CAL`   -- Gyroscope calibration. After 8 seconds of no motion, the gyroscope axes are re-calibrated to 0.
+
+Raw Data
+- `DMP_FEATURE_SEND_RAW_ACCEL` -- Sends raw accelerometer data to the DMP's FIFO buffer.
+- `DMP_FEATURE_SEND_RAW_GYRO`  -- Sends raw gyroscope data to the DMP's FIFO buffer.
+- `DMP_FEATURE_SEND_CAL_GYRO`  -- Sends calibrated gyroscope data to the DMP's FIFO buffer.
+
+Interaction
+- `DMP_FEATURE_TAP`            -- Single and/or double-tap detection in any of the three planes.
+- `DMP_FEATURE_ANDROID_ORIENT` -- Detects portrait, landscape, reverse portrait, and reverse landscape orientations.
+- `DMP_FEATURE_PEDOMETER`      -- Pedometer counts steps and the amount of time those steps were taken in.
+
+Here's a quick example, demonstrating how to initialize the DMP to stream accelerometer, calibrated gyroscope, and quaternion data:
+```c++
+void setup
+{
+    imu.begin(); // Initialize the MPU-9250.
+
+    // Initialize the digital motion processor
+    imu.dmpBegin(DMP_FEATURE_SEND_RAW_ACCEL | // Send accelerometer data
+                 DMP_FEATURE_GYRO_CAL       | // Calibrate the gyro data
+                 DMP_FEATURE_SEND_CAL_GYRO  | // Send calibrated gyro data
+                 DMP_FEATURE_6X_LP_QUAT     , // Calculate quat's with accel/gyro
+                 10);                         // Set update rate to 10Hz.
+}
 ```
