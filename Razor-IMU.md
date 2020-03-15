@@ -240,8 +240,9 @@ void loop()
     // Use dmpUpdateFifo to update the ax, gx, mx, etc. values
     if ( imu.dmpUpdateFifo() == INV_SUCCESS)
     {
-      // computeEulerAngles can be used -- after updating the
-      // quaternion values -- to estimate roll, pitch, and yaw
+      // computeEulerAngles can be used 
+      // -- after updating the quaternion values via 'imu.dmpUpdateFifo()'-- 
+      // to estimate roll, pitch, and yaw
       imu.computeEulerAngles();
       printIMUData();
     }
