@@ -131,3 +131,29 @@ void setup
                  10);                         // Set update rate to 10Hz.
 }
 ```
+
+#### Read the DMP
+The DMP streams its data to the MPU-9250's 512-byte first-in, first-out (FIFO) buffer, so to get data from the DMP, the FIFO must be updated. 
+- Use the `imu.fifoAvailable()` function, to check how full the FIFO is. 
+- Then call `imu.dmpUpdateFifo()` to read from the top of the FIFO.
+  - The following variables will have data from the top of the FIFO:
+    - `imu.ax`, `imu.ay`, `imu.az` -- Accelerometer
+    - `imu.gx`, `imu.gy`, `imu.gz` -- calibrated gyroscope
+    - `imu.qw`, `imu.qx`, `imu.qy`, and `imu.qz` -- quaternions
+```c++
+if ( imu.fifoAvailable() > 0 ) // Check for new data in the FIFO
+{
+    // Use dmpUpdateFifo to update the ax, gx, qx, etc. values
+    if ( imu.dmpUpdateFifo() == INV_SUCCESS )
+    {
+        // The following variables will have data from the top of the FIFO:
+        // imu.ax, imu.ay, imu.az, -- Accelerometer
+        // imu.gx, imu.gy, imu.gz -- calibrated gyroscope
+        // and imu.qw, imu.qx, imu.qy, and imu.qz -- quaternions
+    }
+}
+```
+
+### Examples
+Check Out the Examples!
+The MPU-9250 DMP library includes a handful of examples, which demonstrate everything from getting raw sensor data from the IMU to using the digital motion processor to track steps or orientation. Check out those examples under the `File > Examples > SparkFun MPU-9250 DMP Arduino Library` menu as you continue working with the library.
