@@ -29,6 +29,8 @@ Set the Full-Scale Range (FSR) of both the accelerometer and gyroscope using the
 - *Gyro* ranges: *+/- 250, 500, 1000, or 2000 dps*
 - *Accelerometer* options are *+/- 2, 4, 8, or 16 g*
 - *Magnetometer* only has one possible full-scale range: *±4912 µT*
+- LPF: the digital low-pass filter of the *accelerometer and gyroscope*.
+  - The corner freq can be: **188, 98, 42, 20, 10, or 5 Hz**
 ```c++
 // Gyro options are +/- 250, 500, 1000, or 2000 dps
 imu.setGyroFSR(2000); // Set gyro to 2000 dps (degrees-per-second)
@@ -38,8 +40,7 @@ imu.setAccelFSR(2);   // Set accel to +/-2g
 
 // Magnetometer only has one possible full-scale range -- ±4912 µT.
 
-// LPF
-// setLPF() can be used to set the digital low-pass filter of the *accelerometer and gyroscope*.
+// LPF: the digital low-pass filter of the *accelerometer and gyroscope*.
 // The corner freq can be any of the following: **188, 98, 42, 20, 10, 5 Hz**
 imu.setLPF(5); // Set LPF corner frequency to 5Hz
 ```
