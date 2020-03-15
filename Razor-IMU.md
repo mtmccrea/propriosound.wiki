@@ -131,7 +131,33 @@ void setup
                  10);                         // Set update rate to 10Hz.
 }
 ```
+Another example, for quaternions
+```c++
+#include <SparkFunMPU9250-DMP.h>
+#define SerialPort SerialUSB
+MPU9250_DMP imu;
 
+void setup() 
+{
+  SerialPort.begin(115200);
+
+  // Call imu.begin() to verify communication and initialize
+  if (imu.begin() != INV_SUCCESS)
+  {
+    while (1)
+    {
+      SerialPort.println("Unable to communicate with MPU-9250");
+      SerialPort.println("Check connections, and try again.");
+      SerialPort.println();
+      delay(3000);
+    }
+  }
+  
+  imu.dmpBegin(DMP_FEATURE_6X_LP_QUAT | // Enable 6-axis quat
+               DMP_FEATURE_GYRO_CAL,    // Use gyro calibration
+              10);                      // Set DMP FIFO rate to 10 Hz
+}
+```
 #### Read the DMP
 The DMP streams its data to the MPU-9250's 512-byte first-in, first-out (FIFO) buffer, so to get data from the DMP, the FIFO must be updated. 
 - Use the `imu.fifoAvailable()` function, to check how full the FIFO is. 
@@ -140,20 +166,105 @@ The DMP streams its data to the MPU-9250's 512-byte first-in, first-out (FIFO) b
     - `imu.ax`, `imu.ay`, `imu.az` -- Accelerometer
     - `imu.gx`, `imu.gy`, `imu.gz` -- calibrated gyroscope
     - `imu.qw`, `imu.qx`, `imu.qy`, and `imu.qz` -- quaternions
+    - `imu.time` -- time the sensors updated, in ms
+
 ```c++
-if ( imu.fifoAvailable() > 0 ) // Check for new data in the FIFO
+void loop() 
 {
-    // Use dmpUpdateFifo to update the ax, gx, qx, etc. values
-    if ( imu.dmpUpdateFifo() == INV_SUCCESS )
-    {
-        // The following variables will have data from the top of the FIFO:
-        // imu.ax, imu.ay, imu.az, -- Accelerometer
-        // imu.gx, imu.gy, imu.gz -- calibrated gyroscope
-        // and imu.qw, imu.qx, imu.qy, and imu.qz -- quaternions
-    }
+  if ( imu.fifoAvailable() > 0 ) // Check for new data in the FIFO
+  {
+      // Use dmpUpdateFifo to update the ax, gx, qx, etc. values
+      if ( imu.dmpUpdateFifo() == INV_SUCCESS )
+      {
+          // The imu sensor variables will now have data from the top of the FIFO.
+          printIMUData();
+      }
+  }
 }
+
+void printIMUData(void)
+{  
+  // After calling update() the ax, ay, az, gx, gy, gz, mx,
+  // my, mz, time, and/or temerature class variables are all
+  // updated. Access them by placing the object. in front:
+
+  // Use the calcAccel, calcGyro, and calcMag functions to
+  // convert the raw sensor readings (signed 16-bit values)
+  // to their respective units.
+  float accelX = imu.calcAccel(imu.ax);
+  float accelY = imu.calcAccel(imu.ay);
+  float accelZ = imu.calcAccel(imu.az);
+  float gyroX = imu.calcGyro(imu.gx);
+  float gyroY = imu.calcGyro(imu.gy);
+  float gyroZ = imu.calcGyro(imu.gz);
+  
+  SerialPort.println("Accel: " + String(accelX) + ", " +
+              String(accelY) + ", " + String(accelZ) + " g");
+  SerialPort.println("Gyro: " + String(gyroX) + ", " +
+              String(gyroY) + ", " + String(gyroZ) + " dps");
+  SerialPort.println("Time: " + String(imu.time) + " ms");
+  SerialPort.println();
+}
+```
+Alternatively, respond based on how full the FIFO buffer is:
+```c++
+  // fifoAvailable returns the number of bytes in the FIFO
+  // The FIFO is 512 bytes max. We'll read when it reaches
+  // half of that.
+  if ( imu.fifoAvailable() >= 256)
+  {
+    // Then read while there is data in the FIFO
+    while ( imu.fifoAvailable() > 0)
+    {
+    // Call updateFifo to update ax, ay, az, gx, gy, and/or gz
+      if ( imu.updateFifo() == INV_SUCCESS)
+      {
+        printIMUData();
+      }
+    }
+  }
 ```
 
 ### Examples
 Check Out the Examples!
 The MPU-9250 DMP library includes a handful of examples, which demonstrate everything from getting raw sensor data from the IMU to using the digital motion processor to track steps or orientation. Check out those examples under the `File > Examples > SparkFun MPU-9250 DMP Arduino Library` menu as you continue working with the library.
+
+#### Quaternions and Euler coordinates
+From the `MPU9250_DMP_Quaternion` Quaternion example for MPU-9250 DMP Arduino Library 
+```c++
+void loop() 
+{
+  // Check for new data in the FIFO
+  if ( imu.fifoAvailable() )
+  {
+    // Use dmpUpdateFifo to update the ax, gx, mx, etc. values
+    if ( imu.dmpUpdateFifo() == INV_SUCCESS)
+    {
+      // computeEulerAngles can be used -- after updating the
+      // quaternion values -- to estimate roll, pitch, and yaw
+      imu.computeEulerAngles();
+      printIMUData();
+    }
+  }
+}
+
+void printIMUData(void)
+{  
+  // After calling dmpUpdateFifo() the ax, gx, mx, etc. values
+  // are all updated.
+  // Quaternion values are, by default, stored in Q30 long
+  // format. calcQuat turns them into a float between -1 and 1
+  float q0 = imu.calcQuat(imu.qw);
+  float q1 = imu.calcQuat(imu.qx);
+  float q2 = imu.calcQuat(imu.qy);
+  float q3 = imu.calcQuat(imu.qz);
+
+  SerialPort.println("Q: " + String(q0, 4) + ", " +
+                    String(q1, 4) + ", " + String(q2, 4) + 
+                    ", " + String(q3, 4));
+  SerialPort.println("R/P/Y: " + String(imu.roll) + ", "
+            + String(imu.pitch) + ", " + String(imu.yaw));
+  SerialPort.println("Time: " + String(imu.time) + " ms");
+  SerialPort.println();
+}
+```
