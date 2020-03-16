@@ -37,6 +37,10 @@ Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc.go)
 ### Mr. HeadTracker (IEM)
 - https://git.iem.at/DIY/MrHeadTracker/tree/master
 
+## Magnetometer calibration
+- https://memsblog.wordpress.com/2011/03/22/hard-and-soft-iron-magnetic-compensation-explained/
+- https://www.fierceelectronics.com/components/compensating-for-tilt-hard-iron-and-soft-iron-effects
+
 ^[top](#toc)^
 ## Absolute Positioning
 ### Wearable IMU Tracking Sensor
