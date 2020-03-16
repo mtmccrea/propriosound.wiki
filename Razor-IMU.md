@@ -1,3 +1,6 @@
+### Product page
+- https://www.sparkfun.com/products/14001
+
 ## Calibration of Razor IMU
 
 https://github.com/Razor-AHRS/razor-9dof-ahrs/wiki/tutorial
