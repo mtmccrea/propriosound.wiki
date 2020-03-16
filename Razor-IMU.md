@@ -27,12 +27,19 @@ Use `imu.setSensors()` to turn the MPU-9250 sensors on or off.
 imu.setSensors(INV_XYZ_GYRO | INV_XYZ_ACCEL | INV_XYZ_COMPASS); // Enable all sensors
 ```
 
+####  IMPORTANT NOTE
+- From work done in [this fork](https://github.com/Razor-AHRS/razor-9dof-ahrs/pull/64/files)
+  - From [Arduino/Razor_AHRS/Sensors.ino](https://github.com/Razor-AHRS/razor-9dof-ahrs/pull/64/files#diff-74a90c90460c827f89afc657a9005639)
+1. If you do not enable `DMP_FEATURE_TAP`, then the **interrupts will be at 200Hz** even if fifo rate is set at a different rate. 
+  - To avoid this issue include the `DMP_FEATURE_TAP`.
+2. DMP sensor fusion **only works with gyro at +-2000dps and accel +-2G**
+
 #### SENSOR RANGES/FILTERING: gyro, accel, LPF (of gyro & accel)
 Set the Full-Scale Range (FSR) of both the accelerometer and gyroscope using the `imu.setAccelFSR()` and `imu.setGyroFSR()` functions.
-- *Gyro* ranges: *+/- 250, 500, 1000, or 2000 dps*
-- *Accelerometer* options are *+/- 2, 4, 8, or 16 g*
-- *Magnetometer* only has one possible full-scale range: *±4912 µT*
-- LPF: the digital low-pass filter of the *accelerometer and gyroscope*.
+- **Gyro** ranges: **+/- 250, 500, 1000, or 2000 dps**
+- **Accelerometer* options are *+/- 2, 4, 8, or 16 g**
+- **Magnetometer** only has one possible full-scale range: **±4912 µT**
+- LPF: the digital low-pass filter of the **accelerometer and gyroscope**.
   - The corner freq can be: **188, 98, 42, 20, 10, or 5 Hz**
 ```c++
 // Gyro options are +/- 250, 500, 1000, or 2000 dps
