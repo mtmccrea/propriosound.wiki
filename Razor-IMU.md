@@ -29,6 +29,8 @@
 
 https://github.com/Razor-AHRS/razor-9dof-ahrs/wiki/tutorial
 
+**NOTE** the (extended magnetometer calibration)[https://github.com/Razor-AHRS/razor-9dof-ahrs/wiki/Tutorial#extended-magnetometer-calibration] requires a processing library: EJML for fast linear algebra operations. Recent versions DON'T WORK. But the sketch is tested to work with version 0.23, which can be found (HERE)[https://jar-download.com/artifacts/com.googlecode.efficient-java-matrix-library/ejml/0.23/source-code].
+
 [^top^](#table-of-contents)
 ## Firmware
 
