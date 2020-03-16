@@ -1,3 +1,27 @@
+## Table of Contents
+  * [Product page](#product-page)
+* [Calibration of Razor IMU](#calibration-of-razor-imu)
+* [Firmware](#firmware)
+  * [Sparkfun's repo](#sparkfuns-repo)
+  * [Razor\-AHRS](#razor-ahrs)
+* [Programming](#programming)
+    * [Enabling sensors](#enabling-sensors)
+    * [IMPORTANT NOTE](#important-note)
+    * [SENSOR RANGES/FILTERING: gyro, accel, LPF (of gyro &amp; accel)](#sensor-rangesfiltering-gyro-accel-lpf-of-gyro--accel)
+    * [SAMPLE RATES: accel/gyro, compass (magnetometer)](#sample-rates-accelgyro-compass-magnetometer)
+  * [Reading data](#reading-data)
+    * [Updating sensors](#updating-sensors)
+    * [Convert sensor units](#convert-sensor-units)
+    * [Interrupt or Data\-Ready](#interrupt-or-data-ready)
+  * [Using the DMP](#using-the-dmp)
+    * [Initialize the DMP](#initialize-the-dmp)
+    * [Read the DMP](#read-the-dmp)
+  * [Examples](#examples)
+    * [Quaternions and Euler coordinates](#quaternions-and-euler-coordinates)
+      * [Other notes on quaternions](#other-notes-on-quaternions)
+
+`gh-md-toc https://github.com/mtmccrea/propriosound/wiki/Razor-IMU/`
+
 ### Product page
 - https://www.sparkfun.com/products/14001
 
@@ -5,6 +29,7 @@
 
 https://github.com/Razor-AHRS/razor-9dof-ahrs/wiki/tutorial
 
+[^top^](#table-of-contents)
 ## Firmware
 
 ### Sparkfun's repo
@@ -15,6 +40,7 @@ https://github.com/Razor-AHRS/razor-9dof-ahrs/wiki/tutorial
 - https://github.com/Razor-AHRS/razor-9dof-ahrs
 - https://github.com/Razor-AHRS/razor-9dof-ahrs/pull/64
 
+[^top^](#table-of-contents)
 ## Programming
 - [Using the MPU-9250 DMP Arduino Library](https://learn.sparkfun.com/tutorials/9dof-razor-imu-m0-hookup-guide#using-the-mpu-9250-dmp-arduino-library)
 
@@ -66,6 +92,8 @@ imu.setSampleRate(10); // Set sample rate to 10Hz
 // Likewise, set the compass (magnetometer) sample rate using setCompassSampleRate()._****_
 imu.setCompassSampleRate(10); // Set mag rate to 10Hz
 ```
+
+[^top^](#table-of-contents)
 ### Reading data
 #### Updating sensors
 Once your IMU is configured to fit your needs...
@@ -168,6 +196,8 @@ void setup()
               10);                      // Set DMP FIFO rate to 10 Hz
 }
 ```
+
+[^top^](#table-of-contents)
 #### Read the DMP
 The DMP streams its data to the MPU-9250's 512-byte first-in, first-out (FIFO) buffer, so to get data from the DMP, the FIFO must be updated. 
 - Use the `imu.fifoAvailable()` function, to check how full the FIFO is. 
@@ -235,6 +265,7 @@ Alternatively, respond based on how full the FIFO buffer is:
   }
 ```
 
+[^top^](#table-of-contents)
 ### Examples
 Check Out the Examples!
 The MPU-9250 DMP library includes a handful of examples, which demonstrate everything from getting raw sensor data from the IMU to using the digital motion processor to track steps or orientation. Check out those examples under the `File > Examples > SparkFun MPU-9250 DMP Arduino Library` menu as you continue working with the library.
