@@ -113,3 +113,4 @@ https://bela.io
 ### Supercollider + Ambisonic Toolkit
 - https://github.com/supercollider/supercollider
 - http://www.ambisonictoolkit.net
+- [Building for Raspberry Pi](#supercollider-integration)
