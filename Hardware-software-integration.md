@@ -61,8 +61,12 @@ https://github.com/Razor-AHRS/razor-9dof-ahrs/wiki/tutorial
 - or Pi 3 B+ (): https://raspberrypi.dk/en/product/raspberry-pi-3-model-b-plus-2/
 
 #### Audio I/O
+- HiFiBerry DAC+ Standard – RCA (€33,49): https://raspberrypi.dk/en/product/hifiberry-dac-standard-rca/
 
-##### Boards
+The use the input functionality of the DAC+ ADC, you will need to update the Linux kernel to at least version 4.18.12. As the official Raspbian kernel now already includes the the necessary drivers, you might not need to upgrade your system. If you’re still using an older kernel, have a look here how to update the kernel:
+  - https://www.hifiberry.com/docs/software/updating-the-linux-kernel/
+
+##### Boards (archived, chose HiFiBerry DAC, see above)
 - https://www.hifiberry.com/blog/announcing-the-dac-dsp/
 - Audio Injector "Original Pi Sound Card" ($27 + 13-46 shipping): https://shop.audioinjector.net/detail/Sound_Cards/Original+Pi+Sound+Card
  - http://www.audioinjector.net/rpi-hat
@@ -90,7 +94,6 @@ customizable button and bundled software tools
 - Power Supply (€13,31): https://raspberrypi.dk/en/product/official-raspberry-pi-usb-c-power-supply-eu-5v-3a-white/?src=raspberrypi
 - Enclosure (€10,62): https://raspberrypi.dk/en/product/raspberry-pi-4-case-red-white/?src=raspberrypi
 - Video cable (€6,59): https://raspberrypi.dk/en/product/micro-hdmi-to-hdmi-cable/?src=raspberrypi
-- HiFiBerry DAC+ Standard – RCA (€33,49): https://raspberrypi.dk/en/product/hifiberry-dac-standard-rca/
 
 #### SuperCollider integration
 Build SC on Pi 2, 3, or 4
