@@ -1,24 +1,24 @@
 _Hardware and software to realize the full system._
 
-(base) -> gh-md-toc --depth=2 https://github.com/mtmccrea/propriosound/wiki/Hardware-Software-integration
-
 ## TOC
-
 * [System routing](#system-routing)
   * [Routing diagram](#routing-diagram)
 * [Sensor fusion](#sensor-fusion)
   * [9\-axis IMU from SparkFun](#9-axis-imu-from-sparkfun)
   * [Quaternions support](#quaternions-support)
   * [Mr\. HeadTracker (IEM)](#mr-headtracker-iem)
+* [Magnetometer calibration](#magnetometer-calibration)
 * [Absolute Positioning](#absolute-positioning)
   * [Wearable IMU Tracking Sensor](#wearable-imu-tracking-sensor)
   * [Calibration of Razor IMU](#calibration-of-razor-imu)
 * [Central computing](#central-computing)
+  * [General Electronics](#general-electronics)
   * [Raspberry pi 4, 4GB RAM (€68,46)](#raspberry-pi-4-4gb-ram-6846)
   * [Bela board](#bela-board)
 * [Audio software](#audio-software)
   * [Supercollider \+ Ambisonic Toolkit](#supercollider--ambisonic-toolkit)
 
+`(base) -> gh-md-toc --depth=2 https://github.com/mtmccrea/propriosound/wiki/Hardware-Software-integration`
 Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc.go)
 
 ^[top](#toc)^
@@ -65,6 +65,7 @@ https://github.com/Razor-AHRS/razor-9dof-ahrs/wiki/tutorial
 
 The use the input functionality of the DAC+ ADC, you will need to update the Linux kernel to at least version 4.18.12. As the official Raspbian kernel now already includes the the necessary drivers, you might not need to upgrade your system. If you’re still using an older kernel, have a look here how to update the kernel:
   - https://www.hifiberry.com/docs/software/updating-the-linux-kernel/
+  -  To find out what kernel version you're already running, in a terminal, run the command `uname -a`
 
 ##### Boards (archived, chose HiFiBerry DAC, see above)
 - https://www.hifiberry.com/blog/announcing-the-dac-dsp/
